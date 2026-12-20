@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>闽都三宝 · MINDU &amp; BLOOM — 福州脱胎漆瓶、油纸伞与寿山石印</title>
+  <meta
+    name="description"
+    content="闽都三宝 MINDU &amp; BLOOM：融合福州脱胎葫芦漆瓶、半展油纸伞、寿山石博古钮方印与九件闽都风物手绣的沉浸式电影级非遗展陈。"
+  />
+  <meta name="theme-color" content="#0d0c0e" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+SC:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230d0c0e'/%3E%3Cpath d='M8 8L24 24M24 8L8 24' stroke='%23d62828' stroke-width='3' stroke-linecap='square'/%3E%3C/svg%3E"
+  />
+  <script type="module" crossorigin src="./assets/index-BXoe0csn.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C5JRo647.css">
+</head>
+<body data-theme="dark">
+  <!-- Inline SVG filter for subtle embroidered-thread edge grain on monumental crimson titles -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+    <defs>
+      <filter id="embroidered-stitch-grain" x="-4%" y="-4%" width="108%" height="108%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.82 0.42" numOctaves="2" seed="7" result="weave" />
+        <feDisplacementMap in="SourceGraphic" in2="weave" scale="1.65" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Minimal Boot Preloader (strictly display:none in ?screenshot=1) -->
+  <div id="stage-loader" class="stage-loader" aria-hidden="true">
+    <div class="stage-loader__inner">
+      <span class="stage-loader__mark">MINDU &amp; BLOOM</span>
+      <span class="stage-loader__cn">闽都三宝</span>
+      <div class="stage-loader__stitch-bar"><span></span></div>
+    </div>
+  </div>
+
+  <!-- Transparent Couture Header (Bar-free, adaptive ink) -->
+  <header id="site-header" class="site-header" data-theme="dark">
+    <a href="#hero" class="site-header__brand" data-nav-p="0" aria-label="MINDU &amp; BLOOM 闽都三宝">
+      <span class="site-header__brand-en">MINDU &amp; BLOOM</span>
+    </a>
+
+    <nav class="site-header__nav" aria-label="Primary sections">
+      <a href="#collection" class="site-header__link" data-nav-id="collection" data-nav-p="0.32">TREASURES</a>
+      <a href="#atelier" class="site-header__link" data-nav-id="atelier" data-nav-p="0.535">THE ATELIER</a>
+      <a href="#botanicals" class="site-header__link" data-nav-id="botanicals" data-nav-p="0.67">BOTANICALS</a>
+      <a href="#journal" class="site-header__link" data-nav-id="journal" data-nav-p="1">JOURNAL</a>
+    </nav>
+
+    <button id="header-discover-btn" type="button" class="site-header__cta">
+      DISCOVER
+    </button>
+  </header>
+
+  <!-- Bare Couture Sound Toggle (Bottom Right — zero box, pure animated crimson wave + label) -->
+  <button
+    id="sound-toggle"
+    type="button"
+    class="sound-toggle"
+    data-theme="dark"
+    aria-pressed="false"
+    aria-label="Toggle ambient Fuzhou soundscape"
+  >
+    <svg class="sound-toggle__wave" viewBox="0 0 26 12" width="26" height="12" aria-hidden="true">
+      <path class="sound-toggle__path" d="M1 6 Q 4.5 1, 8 6 T 15 6 T 22 6 T 25 6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+    </svg>
+    <span class="sound-toggle__label">SOUND OFF</span>
+  </button>
+
+  <!-- Razor-thin right-edge crimson scroll thread (matching f_05_0 / f_35_8 / f_43_2) -->
+  <div id="cinema-progress-track" class="cinema-progress" aria-hidden="true">
+    <div id="cinema-progress-bar" class="cinema-progress__bar"></div>
+  </div>
+
+  <!-- Scroll Spacer Driving Continuous 0..1 Cinema Progress (~850vh) -->
+  <div id="cinema-spacer" class="cinema-spacer" aria-hidden="true"></div>
+
+  <!-- ======================================================================
+       FIXED-VIEWPORT CINEMA STAGE (position: fixed; inset: 0; overflow: hidden)
+       Scenes stack physically so cloth transitions unveil the LIVE next scene!
+       ====================================================================== -->
+  <main id="cinema-stage" class="cinema-stage">
+    <!-- ============================================================
+         SCENE 5 (z=10): JOURNAL & GIANT CRIMSON STITCHED FOOTER
+         ============================================================ -->
+    <footer id="journal" class="scene scene--journal" data-scene="journal" data-theme="dark">
+      <div class="journal-top">
+        <div class="eyebrow-line">
+          <span class="eyebrow-line__text" data-qa-text="journal-eyebrow">JOURNAL</span>
+          <span class="eyebrow-line__dash" aria-hidden="true"></span>
+        </div>
+        <p class="journal-visit-note" data-qa-text="journal-visit-note">
+          福州 · 三坊七巷衣锦坊 24 号
+        </p>
+      </div>
+
+      <div class="journal-list" id="journal-list"></div>
+
+      <div class="footer-stitch-wrap">
+        <canvas
+          id="footer-stitch-canvas"
+          class="footer-stitch-canvas"
+          aria-label="MINDU &amp; BLOOM giant crimson cross-stitch wordmark"
+        ></canvas>
+      </div>
+
+      <div class="footer-bottom">
+        <span class="footer-bottom__brand" data-qa-text="footer-brand">MINDU &amp; BLOOM</span>
+        <span class="footer-bottom__dot" aria-hidden="true">&middot;</span>
+        <button type="button" class="footer-bottom__link" data-modal-action="discover">福州</button>
+        <span class="footer-bottom__dot" aria-hidden="true">&middot;</span>
+        <span class="footer-bottom__copy" data-qa-text="footer-copy">&copy; 2026</span>
+      </div>
+    </footer>
+
+    <!-- TRANSITION 3 (z=14): Red Running-Stitch Zipper pulling warm linen upward -->
+    <canvas id="red-seam-canvas" class="cinema-transition cinema-transition--seam" aria-hidden="true"></canvas>
+
+    <!-- ============================================================
+         SCENE 4 (z=20): BOTANICALS — PINNED HORIZONTAL 9-ARTIFACT SCROLL
+         ============================================================ -->
+    <section id="botanicals" class="scene scene--botanicals" data-scene="botanicals" data-theme="light">
+      <div class="botanicals-header">
+        <div class="botanicals-header__left">
+          <div class="eyebrow-line eyebrow-line--light">
+            <span class="eyebrow-line__text" data-qa-text="botanicals-eyebrow">BOTANICALS</span>
+            <span class="eyebrow-line__dash" aria-hidden="true"></span>
+          </div>
+          <h2 class="botanicals-title" data-qa-text="botanicals-title">
+            <span>A GARDEN, KEPT</span>
+            <span>IN THREAD.</span>
+          </h2>
+        </div>
+      </div>
+
+      <div id="botanicals-gallery-mount" class="botanicals-gallery-mount"></div>
+    </section>
+
+    <!-- ============================================================
+         SCENE 3 (z=24): THE ATELIER — LIVE 3-STEP NEEDLE CHOREOGRAPHY
+         ============================================================ -->
+    <section id="atelier" class="scene scene--atelier" data-scene="atelier" data-theme="dark">
+      <div class="atelier-layout">
+        <div class="atelier-canvas-col">
+          <canvas id="atelier-canvas" class="atelier-canvas" aria-label="脱胎夏布勾稿、窨花滴露与飞针走线动画"></canvas>
+        </div>
+
+        <div class="atelier-editorial-col">
+          <div class="eyebrow-line">
+            <span class="eyebrow-line__text" data-qa-text="atelier-eyebrow">THE ATELIER</span>
+            <span class="eyebrow-line__dash" aria-hidden="true"></span>
+          </div>
+          <h2 class="atelier-title" data-qa-text="atelier-title">
+            <span>MADE SLOWLY.</span>
+            <span>SEALED CLOSE.</span>
+          </h2>
+
+          <div class="atelier-steps" role="tablist" aria-label="Atelier craft stages">
+            <button type="button" class="atelier-step is-active" role="tab" aria-selected="true" data-atelier-step="0" data-qa-text="atelier-tab-0">
+              <span class="atelier-step__num">01</span>
+              <span class="atelier-step__cn">勾稿</span>
+            </button>
+            <span class="atelier-steps__line" aria-hidden="true"></span>
+            <button type="button" class="atelier-step" role="tab" aria-selected="false" data-atelier-step="1" data-qa-text="atelier-tab-1">
+              <span class="atelier-step__num">02</span>
+              <span class="atelier-step__cn">润色</span>
+            </button>
+            <span class="atelier-steps__line" aria-hidden="true"></span>
+            <button type="button" class="atelier-step" role="tab" aria-selected="false" data-atelier-step="2" data-qa-text="atelier-tab-2">
+              <span class="atelier-step__num">03</span>
+              <span class="atelier-step__cn">飞针</span>
+            </button>
+          </div>
+
+          <p id="atelier-step-desc" class="atelier-step-desc" data-qa-text="atelier-step-desc">
+            素笔勾勒花瓣轮廓。
+          </p>
+
+          <div class="atelier-actions">
+            <button id="atelier-dossier-btn" type="button" class="btn btn--ghost-light" data-qa-text="atelier-cta">
+              ENTER THE ATELIER
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="atelier-near-plane" id="atelier-near-plane" aria-hidden="true">
+        <img src="./assets/atelier-near.webp" alt="" class="atelier-near-plane__img" />
+      </div>
+    </section>
+
+    <!-- TRANSITION 2 (z=26): Torn-Fabric Peel tearing Atelier leftward to unveil Botanicals -->
+    <canvas id="peel-canvas" class="cinema-transition cinema-transition--peel" aria-hidden="true"></canvas>
+
+    <!-- ============================================================
+         SCENE 2 (z=30): COLLECTION — THE THREE TREASURES OF FUZHOU HERITAGE
+         ============================================================ -->
+    <section id="collection" class="scene scene--collection" data-scene="collection" data-theme="light">
+      <div class="collection-top-thread" aria-hidden="true"></div>
+
+      <div class="collection-corner-sprig" id="collection-corner-sprig" aria-hidden="true">
+        <img src="./assets/corner-sprig.webp" alt="" class="collection-corner-sprig__img" />
+      </div>
+
+      <div class="collection-header" id="collection-header">
+        <div class="collection-eyebrow-wrap">
+          <span class="collection-eyebrow" data-qa-text="collection-eyebrow">THE TREASURES</span>
+          <span class="collection-eyebrow__dash" aria-hidden="true"></span>
+        </div>
+        <div class="collection-heading-wrap">
+          <h2 class="collection-title" data-qa-text="collection-title">
+            THREE TREASURES IN BLOOM<span class="text-crimson">.</span>
+          </h2>
+        </div>
+      </div>
+
+      <div class="collection-stage" id="collection-stage">
+        <div class="stone-pedestal" aria-hidden="true">
+          <img src="./assets/stone-pedestal.webp" alt="" class="stone-pedestal__img" />
+        </div>
+
+        <div class="vessel-shelf-host" id="shelf-vessel-host" aria-label="三件可交互 3D 福州非遗三宝雕塑：脱胎葫芦漆瓶、半展油纸伞、寿山石方印"></div>
+
+        <div class="vessel-captions" id="vessel-captions">
+          <article class="vessel-caption" data-story-index="0">
+            <p class="vessel-caption__code" data-qa-text="vessel-0-code">NO. 01 &middot; 脱胎葫芦漆瓶</p>
+            <p class="vessel-caption__notes" data-qa-text="vessel-0-notes">三坊七巷</p>
+            <button type="button" class="vessel-caption__btn" data-open-story="0" data-qa-text="vessel-0-btn">
+              <span>DISCOVER</span>
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+          </article>
+
+          <article class="vessel-caption" data-story-index="1">
+            <p class="vessel-caption__code" data-qa-text="vessel-1-code">NO. 02 &middot; 半展油纸伞</p>
+            <p class="vessel-caption__notes" data-qa-text="vessel-1-notes">烟台山</p>
+            <button type="button" class="vessel-caption__btn" data-open-story="1" data-qa-text="vessel-1-btn">
+              <span>DISCOVER</span>
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+          </article>
+
+          <article class="vessel-caption" data-story-index="2">
+            <p class="vessel-caption__code" data-qa-text="vessel-2-code">NO. 03 &middot; 寿山石方印</p>
+            <p class="vessel-caption__notes" data-qa-text="vessel-2-notes">上下杭</p>
+            <button type="button" class="vessel-caption__btn" data-open-story="2" data-qa-text="vessel-2-btn">
+              <span>DISCOVER</span>
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SCENE 1 (z=34): HERO — WOVEN EMBROIDERED PORTRAIT + 2.5D PARALLAX
+         ============================================================ -->
+    <section id="hero" class="scene scene--hero" data-scene="hero" data-theme="dark">
+      <div class="hero-stage" id="hero-stage">
+        <div class="hero-plane hero-plane--scene" id="hero-plane-scene">
+          <img
+            id="hero-scene-img"
+            class="hero-plane__img"
+            src="./assets/hero-scene.webp"
+            alt="深色夏布手绣福州佛桑花与单瓣茉莉人像"
+            fetchpriority="high"
+          />
+          <div class="hero-copy-veil" aria-hidden="true"></div>
+        </div>
+
+        <div class="hero-plane hero-plane--mid" id="hero-plane-mid">
+          <div class="hero-content">
+            <p class="hero-kicker" data-qa-text="hero-kicker">
+              FUZHOU &middot; 2026
+            </p>
+            <h1 class="hero-title" data-qa-text="hero-title" data-qa-cover="true">
+              <span>CRAFT,</span>
+              <span>STITCHED</span>
+              <span>INTO MINDU.</span>
+            </h1>
+            <p class="hero-lead" data-qa-text="hero-lead">
+              闽都三宝 &middot; 手绣入器
+            </p>
+            <div class="hero-actions">
+              <button id="hero-explore-btn" type="button" class="btn btn--crimson" data-qa-text="hero-cta-primary">
+                EXPLORE
+              </button>
+              <button id="hero-craft-btn" type="button" class="btn-underline" data-qa-text="hero-cta-secondary">
+                OUR CRAFT
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-plane hero-plane--near" id="hero-plane-near" aria-hidden="true">
+          <img
+            id="hero-near-img"
+            class="hero-plane__img hero-plane__img--near"
+            src="./assets/hero-near.webp"
+            alt=""
+          />
+        </div>
+
+        <div class="hero-top-veil" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- TRANSITION 1 (z=36): Live Portrait Unraveling Curtain (360+ dangling vertical black threads) -->
+    <canvas id="unravel-canvas" class="cinema-transition cinema-transition--unravel" aria-hidden="true"></canvas>
+  </main>
+
+  <!-- ======================================================================
+       SECTION 2B (z=60): FULL-SCREEN INTERACTIVE DETAIL STORY STUDIO
+       Couture minimalism: ONLY × CLOSE top-right; Torn-linen wipe runs BEHIND 3D vessel!
+       ====================================================================== -->
+  <section
+    id="story-detail-overlay"
+    class="story-detail"
+    aria-hidden="true"
+    inert
+    data-story-index="0"
+  >
+    <!-- z=1: Interactive cross-stitch melodic growth canvas -->
+    <canvas id="story-garden-canvas" class="story-detail__garden-canvas"></canvas>
+
+    <!-- z=2: Torn raw-linen wipe running BEHIND the poised 3D vessel on NEXT STORY (f_19_6) -->
+    <canvas id="detail-wipe-canvas" class="story-detail__wipe-canvas" aria-hidden="true"></canvas>
+
+    <!-- z=3: Shared Three.js VesselStage attaches here in Detail Mode -->
+    <div id="detail-vessel-host" class="story-detail__vessel-host"></div>
+
+    <!-- z=4: Top-right ONLY × CLOSE (f_08_5 exact couture minimalism) -->
+    <div class="story-detail__topbar">
+      <button id="detail-close-btn" type="button" class="story-detail__close" aria-label="Close detail studio">
+        <span class="story-detail__close-ring" aria-hidden="true">&times;</span>
+        <span class="story-detail__close-text">CLOSE</span>
+      </button>
+    </div>
+
+    <!-- z=4: Left Editorial Story Column -->
+    <div class="story-detail__content" id="story-detail-content">
+      <div class="story-detail__veil" aria-hidden="true"></div>
+      <p id="detail-category" class="story-detail__category" data-qa-text="detail-category"></p>
+      <h2 id="detail-title-en" class="story-detail__title-en" data-qa-text="detail-title-en"></h2>
+      <p id="detail-desc" class="story-detail__desc" data-qa-text="detail-desc"></p>
+
+      <div id="detail-notes" class="story-detail__notes"></div>
+
+      <div class="story-detail__actions">
+        <button id="detail-keep-btn" type="button" class="btn btn--story-accent" data-qa-text="detail-keep-btn">
+          KEEP THIS MEMORY
+        </button>
+        <button id="detail-next-btn" type="button" class="btn-underline btn-underline--story" data-qa-text="detail-next-btn">
+          NEXT STORY
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Native <dialog> Museum Modal Host -->
+  <dialog id="editorial-dialog" class="editorial-dialog" aria-labelledby="dialog-title">
+    <div class="editorial-dialog__panel">
+      <button id="dialog-close-btn" type="button" class="editorial-dialog__close" aria-label="Close dialog">
+        <span aria-hidden="true">&times;</span>
+        <span>CLOSE</span>
+      </button>
+      <div id="dialog-body" class="editorial-dialog__body"></div>
+    </div>
+  </dialog>
+
+</body>
+</html>

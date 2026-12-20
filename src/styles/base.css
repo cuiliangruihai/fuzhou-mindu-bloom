@@ -1,0 +1,1022 @@
+/* ==========================================================================
+   《闽都窨韵 · MINDU & BLOOM》 V2 Couture Design System & Global Chrome
+   Paris-house editorial minimalism · Zero clunky boxes · Zero pure #000/#fff
+   ========================================================================== */
+
+:root {
+  /* Core Woven Linen Surfaces */
+  --bg-dark: #0c0b0d;
+  --bg-warm: #f3ede2;
+
+  /* Brand & Heritage Accents */
+  --crimson: #e03236;
+  --crimson-deep: #b81d25;
+  --crimson-on-light: #a61b22;
+  --antique-gold: #c9a86a;
+
+  /* Ink Tokens (Dark Surface) */
+  --ink-light: #f2ebe0;
+  --ink-light-muted: #d1c6b8;
+  --ink-light-subtle: #aca092;
+  --rule-dark: rgba(242, 235, 224, 0.16);
+
+  /* Ink Tokens (Warm Linen Surface) */
+  --ink-dark: #1d1916;
+  --ink-dark-soft: #312a25;
+  --ink-dark-muted: #4c433b;
+  --rule-light: rgba(29, 25, 22, 0.18);
+
+  /* Typography */
+  --font-serif-en: 'Cormorant Garamond', 'Baskerville', 'Times New Roman', serif;
+  --font-serif-cn: 'Noto Serif SC', 'Songti SC', 'STSong', serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Layout Rhythm */
+  --gutter-x: clamp(1.4rem, 4.4vw, 4rem);
+  --header-pad-y: clamp(1.05rem, 2.3dvh, 1.9rem);
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg-dark);
+  color: var(--ink-light);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html.has-open-dialog,
+html.has-detail-open {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-dark);
+  color: var(--ink-light);
+  font-family: var(--font-serif-cn), var(--font-serif-en);
+  overflow-x: hidden;
+}
+
+img,
+canvas,
+svg {
+  display: block;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--crimson);
+  outline-offset: 3px;
+}
+
+.text-crimson {
+  color: var(--crimson-on-light);
+}
+
+/* Razor-thin right-edge crimson scroll thread (matching f_05_0 / f_35_8 / f_43_2) */
+.cinema-progress {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 2px;
+  height: 100dvh;
+  z-index: 55;
+  pointer-events: none;
+  background: transparent;
+}
+
+.cinema-progress__bar {
+  width: 100%;
+  height: 100%;
+  background: var(--crimson);
+  transform-origin: top center;
+  transform: scaleY(0);
+  will-change: transform;
+}
+
+html.has-detail-open .cinema-progress {
+  opacity: 0;
+}
+
+/* ==========================================================================
+   Cinema Scroll Spacer (~850vh driving damped 0..1 progress)
+   ========================================================================== */
+.cinema-spacer {
+  position: relative;
+  width: 100%;
+  height: 850vh;
+  pointer-events: none;
+}
+
+.cinema-stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: var(--bg-dark);
+  z-index: 1;
+}
+
+/* ==========================================================================
+   Boot Preloader (strictly display:none in ?screenshot=1)
+   ========================================================================== */
+.stage-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: grid;
+  place-items: center;
+  background-color: var(--bg-dark);
+  background-image: var(--linen-dark-bg);
+  background-size: 260px 260px;
+  transition: opacity 0.6s var(--ease-editorial), visibility 0.6s ease;
+}
+
+.stage-loader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+html.is-screenshot-mode .stage-loader {
+  display: none !important;
+}
+
+.stage-loader__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.stage-loader__mark {
+  font-family: var(--font-serif-en);
+  font-size: 1.2rem;
+  letter-spacing: 0.28em;
+  color: var(--ink-light);
+}
+
+.stage-loader__cn {
+  font-family: var(--font-serif-cn);
+  font-size: 0.8rem;
+  letter-spacing: 0.24em;
+  color: var(--ink-light-muted);
+}
+
+.stage-loader__stitch-bar {
+  width: 120px;
+  height: 1.5px;
+  margin-top: 0.55rem;
+  background: rgba(242, 235, 224, 0.14);
+  overflow: hidden;
+}
+
+.stage-loader__stitch-bar span {
+  display: block;
+  width: 45%;
+  height: 100%;
+  background: var(--crimson);
+  animation: loaderSweep 1.15s ease-in-out infinite;
+}
+
+@keyframes loaderSweep {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(260%); }
+}
+
+/* ==========================================================================
+   Transparent Bar-Free Couture Header (f_00_2 / f_05_0 / f_30_8 / f_43_2)
+   ========================================================================== */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1.5rem;
+  padding: var(--header-pad-y) var(--gutter-x);
+  background: transparent;
+  pointer-events: none;
+  transition: color 0.35s ease, opacity 0.3s ease;
+}
+
+.site-header > * {
+  pointer-events: auto;
+}
+
+.site-header[data-theme='dark'] {
+  color: var(--ink-light);
+  text-shadow: 0 1px 10px rgba(8, 7, 9, 0.78);
+}
+
+.site-header[data-theme='light'] {
+  color: var(--ink-dark-soft);
+}
+
+.site-header.is-hidden-for-detail {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.site-header__brand {
+  display: inline-flex;
+  align-items: baseline;
+  padding: 6px 10px 6px 0;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.site-header__brand[data-theme='dark'] {
+  color: var(--ink-light);
+  text-shadow: 0 1px 10px rgba(8, 7, 9, 0.78);
+}
+
+.site-header__brand[data-theme='light'] {
+  color: var(--ink-dark-soft);
+  text-shadow: none;
+}
+
+.site-header__brand-en {
+  font-family: var(--font-serif-en);
+  font-size: clamp(1rem, 1.3vw, 1.24rem);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.site-header__nav {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: clamp(1.1rem, 2.5vw, 2.8rem);
+  margin-right: clamp(0.6rem, 2vw, 2rem);
+}
+
+.site-header__link {
+  position: relative;
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 6px 10px;
+  opacity: 0.9;
+  transition: opacity 0.25s ease;
+}
+
+.site-header__link:hover,
+.site-header__link.is-active {
+  opacity: 1;
+}
+
+/* Signature VEIL & BLOOM delicate crimson dotted running-stitch active indicator */
+.site-header__link::after {
+  content: '';
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: -6px;
+  height: 3px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--crimson) 0 3px,
+    transparent 3px 6px
+  );
+  opacity: 0;
+  transform: scaleX(0.5);
+  transition: opacity 0.28s ease, transform 0.32s var(--ease-editorial);
+}
+
+.site-header[data-theme='light'] .site-header__link::after {
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--crimson-on-light) 0 3px,
+    transparent 3px 6px
+  );
+}
+
+.site-header__link.is-active::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.site-header__cta {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding: 0.62rem 1.55rem;
+  border: 1px solid currentColor;
+  white-space: nowrap;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.site-header[data-theme='dark'] .site-header__cta {
+  background: rgba(12, 11, 13, 0.24);
+  border-color: rgba(242, 235, 224, 0.58);
+}
+
+.site-header[data-theme='light'] .site-header__cta {
+  background: rgba(243, 237, 226, 0.24);
+  border-color: rgba(49, 42, 37, 0.52);
+}
+
+.site-header[data-theme='dark'] .site-header__cta:hover {
+  background: var(--ink-light);
+  color: var(--bg-dark);
+  border-color: var(--ink-light);
+}
+
+.site-header[data-theme='light'] .site-header__cta:hover {
+  background: var(--ink-dark);
+  color: var(--bg-warm);
+  border-color: var(--ink-dark);
+}
+
+/* Bare Couture Sound Toggle (ZERO rectangle pill — pure floating thread wave + text) */
+.sound-toggle {
+  position: fixed;
+  right: var(--gutter-x);
+  bottom: clamp(1.15rem, 2.6dvh, 2rem);
+  z-index: 75;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  padding: 4px 2px;
+  border: none;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: color 0.3s ease, bottom 0.35s var(--ease-editorial), opacity 0.25s ease;
+}
+
+.sound-toggle[data-theme='dark'] {
+  color: var(--ink-light);
+  text-shadow: 0 1px 10px rgba(8, 7, 9, 0.92), 0 0 2px rgba(8, 7, 9, 0.85);
+}
+
+.sound-toggle[data-theme='light'] {
+  color: var(--ink-dark-soft);
+  text-shadow: 0 1px 8px rgba(243, 237, 226, 0.88);
+}
+
+.sound-toggle.is-above-footer {
+  bottom: clamp(4.1rem, 8.2dvh, 5.2rem);
+}
+
+.sound-toggle__wave {
+  overflow: visible;
+  color: var(--crimson);
+}
+
+.sound-toggle[data-theme='light'] .sound-toggle__wave {
+  color: var(--crimson-on-light);
+}
+
+.sound-toggle__path {
+  transform-origin: center;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.sound-toggle:not(.is-on) .sound-toggle__path {
+  transform: scaleY(0.18);
+  opacity: 0.65;
+}
+
+.sound-toggle.is-on .sound-toggle__path {
+  animation: soundWavePulse 1.55s ease-in-out infinite alternate;
+}
+
+@keyframes soundWavePulse {
+  0% { transform: scaleY(0.5); }
+  100% { transform: scaleY(1.18); }
+}
+
+/* ==========================================================================
+   Couture Editorial Buttons & Hairline Underlined Links
+   ========================================================================== */
+.eyebrow-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.95rem;
+}
+
+.eyebrow-line__text {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-light-muted);
+  padding: 4px 6px 4px 0;
+}
+
+.eyebrow-line__dash {
+  width: 34px;
+  height: 1px;
+  background: rgba(242, 235, 224, 0.35);
+}
+
+.eyebrow-line--light .eyebrow-line__text {
+  color: var(--ink-dark-muted);
+}
+
+.eyebrow-line--light .eyebrow-line__dash {
+  background: rgba(29, 25, 22, 0.32);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 0.92rem 1.75rem;
+  border: 1px solid transparent;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s var(--ease-editorial);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn--crimson {
+  background-color: var(--crimson-deep);
+  border-color: var(--crimson-deep);
+  color: var(--ink-light);
+}
+
+.btn--crimson:hover {
+  background-color: var(--crimson);
+  border-color: var(--crimson);
+}
+
+.btn--ghost-light {
+  background-color: rgba(12, 11, 13, 0.42);
+  border-color: rgba(242, 235, 224, 0.54);
+  color: var(--ink-light);
+}
+
+.btn--ghost-light:hover {
+  background-color: var(--ink-light);
+  border-color: var(--ink-light);
+  color: var(--bg-dark);
+}
+
+.btn--story-accent {
+  background-color: var(--story-btn-bg, var(--crimson-deep));
+  border-color: var(--story-btn-bg, var(--crimson-deep));
+  color: var(--story-btn-ink, var(--ink-light));
+}
+
+.btn--story-accent:hover {
+  filter: brightness(1.08);
+}
+
+/* Signature VEIL & BLOOM minimal hairline-underlined secondary text button (OUR CRAFT / NEXT STORY) */
+.btn-underline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.55rem 0.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+  border-bottom: 1px solid rgba(242, 235, 224, 0.52);
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+
+.btn-underline:hover {
+  border-bottom-color: var(--crimson);
+  color: var(--ink-light);
+}
+
+.btn-underline--story {
+  color: var(--story-ink, var(--ink-light));
+  border-bottom-color: rgba(242, 235, 224, 0.44);
+}
+
+.btn-underline--story:hover {
+  border-bottom-color: var(--story-accent, var(--crimson));
+}
+
+/* ==========================================================================
+   Native <dialog> Museum Modal System (with Real Fuzhou Artifact Photography)
+   ========================================================================== */
+.editorial-dialog {
+  margin: auto;
+  padding: 0;
+  border: 1px solid rgba(242, 235, 224, 0.22);
+  background: #121014;
+  background-image: var(--linen-dark-bg);
+  background-size: 260px 260px;
+  color: var(--ink-light);
+  width: min(880px, calc(100vw - 2rem));
+  max-height: min(92dvh, 860px);
+  overflow-y: auto;
+  box-shadow: 0 32px 96px rgba(6, 5, 7, 0.78);
+}
+
+.editorial-dialog::backdrop {
+  background: rgba(9, 8, 10, 0.78);
+  backdrop-filter: blur(8px);
+}
+
+.editorial-dialog__panel {
+  position: relative;
+  padding: clamp(1.35rem, 2.6vw, 2.2rem) clamp(1.5rem, 3.2vw, 2.6rem) clamp(1.9rem, 3.2vw, 2.6rem);
+}
+
+.editorial-dialog__close {
+  position: absolute;
+  top: clamp(1.1rem, 2.2vw, 1.65rem);
+  right: clamp(1.2rem, 2.6vw, 2rem);
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
+  color: var(--ink-light);
+  padding: 0.45rem 0.8rem;
+  border: 1px solid rgba(242, 235, 224, 0.34);
+  background: rgba(18, 16, 20, 0.92);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.editorial-dialog__close:hover {
+  background: var(--ink-light);
+  color: var(--bg-dark);
+}
+
+.modal-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  color: var(--modal-accent, var(--crimson));
+  margin-bottom: 0.45rem;
+  padding-right: 112px;
+}
+
+.modal-title {
+  margin: 0;
+  font-family: var(--font-serif-en);
+  font-weight: 400;
+  font-size: clamp(1.85rem, 3.3vw, 2.75rem);
+  line-height: 1;
+  color: var(--ink-light);
+}
+
+.modal-title-cn {
+  margin: 0.35rem 0 0.95rem;
+  font-family: var(--font-serif-cn);
+  font-size: 0.96rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-light-muted);
+}
+
+.modal-lead {
+  margin: 0 0 0.55rem;
+  font-size: 0.94rem;
+  line-height: 1.78;
+  color: var(--ink-light);
+}
+
+.modal-lead-en {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-serif-en);
+  font-size: 1.08rem;
+  color: var(--ink-light);
+}
+
+.modal-divider {
+  height: 1px;
+  background: var(--rule-dark);
+  margin: 1.05rem 0;
+}
+
+.modal-memory__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-right: 118px;
+}
+
+.modal-seal {
+  flex-shrink: 0;
+  width: 62px;
+  height: 62px;
+  border: 1.5px solid var(--antique-gold);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--antique-gold);
+  background: rgba(201, 168, 106, 0.08);
+}
+
+.modal-seal__code {
+  font-family: var(--font-serif-en);
+  font-size: 1.1rem;
+}
+
+.modal-seal__cn {
+  font-family: var(--font-serif-cn);
+  font-size: 0.82rem;
+}
+
+/* Real Fuzhou Cultural Artifact Photography Frames inside Modals */
+.modal-photo-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin: 0.65rem 0 0.95rem;
+}
+
+.modal-photo-trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin: 1rem 0 1.2rem;
+}
+
+.modal-photo-frame {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid rgba(242, 235, 224, 0.15);
+  background: #171519;
+}
+
+.modal-photo-frame img {
+  width: 100%;
+  height: 138px;
+  object-fit: cover;
+}
+
+.modal-photo-frame figcaption {
+  padding: 0.42rem 0.6rem;
+  font-family: var(--font-serif-cn);
+  font-size: 0.76rem;
+  color: var(--ink-light-muted);
+}
+
+.modal-artifact__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 1.5rem;
+  align-items: start;
+  margin-top: 0.8rem;
+}
+
+.modal-artifact__photo {
+  margin: 0;
+  border: 1px solid rgba(242, 235, 224, 0.16);
+  background: #171519;
+}
+
+.modal-artifact__photo img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.modal-artifact__credit {
+  padding: 0.5rem 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-light-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.35rem 0.75rem;
+}
+
+.modal-artifact__credit a {
+  color: var(--antique-gold);
+  border-bottom: 1px solid rgba(201, 168, 106, 0.45);
+}
+
+.modal-artifact__credit a:hover {
+  color: var(--ink-light);
+  border-bottom-color: var(--ink-light);
+}
+
+.modal-discover-banner {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 1.15rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.modal-discover-banner img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border: 1px solid rgba(242, 235, 224, 0.16);
+}
+
+.modal-essay__banner {
+  margin: 0.6rem 0 0;
+  border: 1px solid rgba(242, 235, 224, 0.15);
+  overflow: hidden;
+}
+
+.modal-essay__banner img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.modal-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.modal-subhead {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
+  color: var(--ink-light-subtle);
+}
+
+.modal-note-row {
+  display: grid;
+  gap: 0.12rem;
+  padding: 0.48rem 0;
+  border-bottom: 1px solid var(--rule-dark);
+}
+
+.modal-note-tier {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
+  color: var(--modal-accent, var(--crimson));
+}
+
+.modal-note-name {
+  font-weight: 500;
+  font-size: 0.94rem;
+  color: var(--ink-light);
+}
+
+.modal-note-detail {
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: var(--ink-light-muted);
+}
+
+.modal-dl {
+  margin: 0;
+  display: grid;
+  gap: 0.42rem;
+}
+
+.modal-dl dt {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.15em;
+  color: var(--ink-light-subtle);
+}
+
+.modal-dl dd {
+  margin: 0.08rem 0 0;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--ink-light);
+}
+
+.modal-pillars {
+  display: grid;
+  gap: 0.9rem;
+  margin: 1rem 0;
+}
+
+.modal-pillar {
+  padding: 0.95rem 1.15rem;
+  border: 1px solid var(--rule-dark);
+  background: rgba(242, 235, 224, 0.03);
+}
+
+.modal-pillar__index {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  color: var(--crimson);
+}
+
+.modal-pillar__title {
+  margin: 0.25rem 0 0.4rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--ink-light);
+}
+
+.modal-pillar__body {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.75;
+  color: var(--ink-light-muted);
+}
+
+.modal-info-bar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 0.9rem 1.1rem;
+  margin: 0.9rem 0 1.2rem;
+  border: 1px solid var(--rule-dark);
+  background: rgba(242, 235, 224, 0.03);
+}
+
+.modal-info-label {
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  letter-spacing: 0.16em;
+  color: var(--crimson);
+}
+
+.modal-info-bar p {
+  margin: 0.3rem 0 0;
+  font-size: 0.86rem;
+  color: var(--ink-light);
+}
+
+.modal-form {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.modal-form__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.modal-field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.modal-field span {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.15em;
+  color: var(--ink-light-muted);
+}
+
+.modal-field input,
+.modal-field select {
+  width: 100%;
+  padding: 0.68rem 0.8rem;
+  border: 1px solid rgba(242, 235, 224, 0.28);
+  background: rgba(10, 9, 12, 0.82);
+  color: var(--ink-light);
+  font-size: 0.9rem;
+}
+
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 1.05rem;
+}
+
+.modal-feedback {
+  margin: 0.6rem 0 0;
+  min-height: 1.1rem;
+  font-size: 0.86rem;
+  color: #e4c68e;
+}
+
+.modal-footer-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule-dark);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-light-muted);
+}
+
+.modal-essay__meta {
+  display: flex;
+  gap: 1.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-light-muted);
+  margin-bottom: 0.65rem;
+}
+
+.modal-essay__issue {
+  color: var(--crimson);
+}
+
+.modal-essay__p {
+  margin: 0 0 1.15rem;
+  font-size: 0.98rem;
+  line-height: 1.95;
+  color: var(--ink-light);
+}
+
+@media (max-width: 960px) {
+  html.has-detail-open .sound-toggle {
+    top: 1.05rem;
+    left: var(--gutter-x);
+    right: auto;
+    bottom: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .site-header__nav {
+    display: none;
+  }
+
+  .site-header {
+    grid-template-columns: 1fr auto;
+    gap: 0.75rem;
+  }
+
+  .site-header__brand-en {
+    font-size: 0.94rem;
+    letter-spacing: 0.1em;
+  }
+
+  .site-header__cta {
+    padding: 0.46rem 0.95rem;
+    font-size: 0.64rem;
+  }
+
+  .modal-memory__header,
+  .modal-kicker {
+    padding-right: 0;
+  }
+
+  .modal-memory__header {
+    padding-top: 2.2rem;
+  }
+
+  .modal-grid-2,
+  .modal-info-bar,
+  .modal-form__row,
+  .modal-photo-trio,
+  .modal-artifact__layout,
+  .modal-discover-banner {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-loader__stitch-bar span,
+  .sound-toggle.is-on .sound-toggle__path {
+    animation: none;
+  }
+}
